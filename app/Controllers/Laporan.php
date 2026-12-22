@@ -49,11 +49,7 @@ class Laporan extends BaseController
             ->get()
             ->getResultArray();
 
-        // 5. Data Supplier & Pelanggan
-        $supplier = $db->table('supplier')->orderBy('nama', 'ASC')->get()->getResultArray();
-        $pelanggan = $db->table('pelanggan')->orderBy('nama', 'ASC')->get()->getResultArray();
-
-        // 6. Hitung Ringkasan Statistik
+        // 5. Hitung Ringkasan Statistik
         $totalStok = 0;
         $totalNilaiAset = 0;
         foreach ($barang as $b) {
@@ -76,8 +72,6 @@ class Laporan extends BaseController
             'penjualan'          => $penjualan,
             'barang_terjual'     => $barangTerjual,
             'rekap_terlaris'     => $rekapTerlaris,
-            'supplier'           => $supplier,
-            'pelanggan'          => $pelanggan,
             'total_jenis'        => count($barang),
             'total_stok'         => $totalStok,
             'total_nilai_aset'   => $totalNilaiAset,
