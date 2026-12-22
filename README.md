@@ -2,7 +2,7 @@
 CodeIgniter 4 + PostgreSQL
 
 ## Anggota
-1. Khoirul - setup, database, login, dashboard
+1. Huda - setup, database, login, dashboard
 2. Nofra - barang
 3. Rizal - laporan
 4. Adit - transaksi
