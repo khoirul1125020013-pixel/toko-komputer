@@ -17,6 +17,33 @@
             color: #1e3a8a;
         }
 
+        .btn-kembali {
+            display: inline-block;
+            padding: 10px 16px;
+            background: #64748b;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            margin-bottom: 15px;
+        }
+
+        .btn-kembali:hover {
+            background: #475569;
+        }
+
+        .btn-tambah {
+            display: inline-block;
+            padding: 10px 16px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        .btn-tambah:hover {
+            background: #1d4ed8;
+        }
+
         table {
             width: 100%;
             border-collapse: collapse;
@@ -42,16 +69,22 @@
 
         a {
             text-decoration: none;
-            color: #2563eb;
         }
     </style>
 </head>
 
 <body>
 
+    <!-- Tombol Kembali ke Dashboard -->
+    <br>
+    <a href="<?= site_url('/') ?>" class="btn-kembali">
+        ← Kembali ke Dashboard
+    </a>
+
     <h1>Data Barang Toko Komputer</h1>
 
-    <a href="<?= site_url('barang/tambah') ?>">
+    <!-- Tombol Tambah Barang -->
+    <a href="<?= site_url('barang/tambah') ?>" class="btn-tambah">
         + Tambah Barang
     </a>
 
@@ -84,12 +117,13 @@
                         <td><?= esc($item['stok']) ?></td>
 
                         <td>
-
                             <a href="<?= site_url('barang/edit/' . $item['id']) ?>">
                                 Edit
                             </a>
 
-                            <form action="<?= site_url('barang/hapus/' . $item['id']) ?>" method="post" style="display:inline;"
+                            <form action="<?= site_url('barang/hapus/' . $item['id']) ?>"
+                                method="post"
+                                style="display:inline;"
                                 onsubmit="return confirm('Yakin ingin menghapus barang ini?')">
 
                                 <?= csrf_field() ?>
@@ -99,7 +133,6 @@
                                     Hapus
                                 </button>
                             </form>
-
                         </td>
                     </tr>
                 <?php endforeach; ?>
