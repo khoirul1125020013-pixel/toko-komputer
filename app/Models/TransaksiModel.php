@@ -8,8 +8,20 @@ class TransaksiModel extends Model
 {
     protected $table            = 'penjualan';
     protected $primaryKey       = 'id';
-    protected $allowedFields    = ['no_faktur', 'tanggal', 'user_id', 'pelanggan_id', 'total', 'bayar'];
+    protected $useAutoIncrement = true;
+    protected $returnType       = 'array';
+    protected $allowedFields    = [
+        'no_faktur',
+        'tanggal',
+        'user_id',
+        'pelanggan_id',
+        'total',
+        'bayar',
+    ];
 
+    /**
+     * Mengambil semua data transaksi beserta nama kasir dan nama pelanggan
+     */
     public function getTransaksiLengkap()
     {
         return $this->select('penjualan.*, users.nama AS nama_kasir, pelanggan.nama AS nama_pelanggan')
