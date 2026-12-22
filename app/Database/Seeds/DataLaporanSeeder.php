@@ -23,7 +23,7 @@ class DataLaporanSeeder extends Seeder
             }
         }
 
-        // 2. Ambil atau tambah Supplier
+        // 2. Ambil atau tambah Supplier (otomatis update jika telepon/alamat masih kosong)
         $supplierData = [
             ['nama' => 'CV Sumber Komputer', 'telepon' => '081234567890', 'alamat' => 'Jl. Sudirman No. 10, Pacitan'],
             ['nama' => 'PT Tech Nusantara', 'telepon' => '081298765432', 'alamat' => 'Jl. Malioboro No. 45, Yogyakarta'],
@@ -34,6 +34,12 @@ class DataLaporanSeeder extends Seeder
             $row = $db->table('supplier')->where('nama', $s['nama'])->get()->getRowArray();
             if ($row) {
                 $supplierIds[$s['nama']] = $row['id'];
+                if (empty($row['telepon']) || empty($row['alamat'])) {
+                    $db->table('supplier')->where('id', $row['id'])->update([
+                        'telepon' => $s['telepon'],
+                        'alamat'  => $s['alamat'],
+                    ]);
+                }
             } else {
                 $db->table('supplier')->insert($s);
                 $supplierIds[$s['nama']] = $db->insertID();
