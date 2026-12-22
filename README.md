@@ -4,8 +4,8 @@ CodeIgniter 4 + PostgreSQL
 ## Anggota
 1. Khoirul - setup, database, login, dashboard
 2. Nofra - barang
-3. (nama) - laporan
-4. (nama) - transaksi
+3. Rizal - laporan
+4. Adit - transaksi
 
 ## Cara Menjalankan
 1. composer install
