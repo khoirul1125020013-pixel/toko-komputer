@@ -96,7 +96,12 @@
                 Dicetak pada: <?= date('d M Y, H:i'); ?> WIB
             </p>
         </div>
-        <div class="no-print mt-2 mt-md-0">
+        <div class="no-print mt-2 mt-md-0 d-flex gap-2">
+            <!-- Tombol Kembali ke Dashboard -->
+            <a href="<?= base_url('/'); ?>" class="btn btn-outline-secondary">
+                <i class="bi bi-arrow-left me-1"></i> Kembali
+            </a>
+            <!-- Tombol Cetak -->
             <button onclick="window.print()" class="btn btn-primary">
                 <i class="bi bi-printer me-1"></i> Cetak Laporan
             </button>
