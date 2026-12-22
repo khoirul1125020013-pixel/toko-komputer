@@ -5,6 +5,7 @@ namespace App\Controllers;
 use App\Models\BarangModel;
 use App\Models\KategoriModel;
 use App\Models\SupplierModel;
+use CodeIgniter\Database\Exceptions\DatabaseException;
 
 class Barang extends BaseController
 {
@@ -22,7 +23,7 @@ class Barang extends BaseController
     public function index()
     {
         $data = [
-            'title' => 'Data Barang',
+            'title'  => 'Data Barang',
             'barang' => $this->barangModel->getBarang()
         ];
 
@@ -32,6 +33,7 @@ class Barang extends BaseController
     public function create()
     {
         $data = [
+            'title'    => 'Tambah Barang',
             'kategori' => $this->kategoriModel->findAll(),
             'supplier' => $this->supplierModel->findAll()
         ];
@@ -42,12 +44,12 @@ class Barang extends BaseController
     public function simpan()
     {
         $aturan = [
-            'kode' => 'required|max_length[20]',
-            'nama' => 'required|max_length[150]',
+            'kode'        => 'required|max_length[20]',
+            'nama'        => 'required|max_length[150]',
             'kategori_id' => 'required|integer',
             'supplier_id' => 'required|integer',
-            'harga' => 'required|integer',
-            'stok' => 'required|integer'
+            'harga'       => 'required|integer',
+            'stok'        => 'required|integer'
         ];
 
         if (!$this->validate($aturan)) {
@@ -57,18 +59,17 @@ class Barang extends BaseController
         }
 
         $this->barangModel->insert([
-            'kode' => $this->request->getPost('kode'),
-            'nama' => $this->request->getPost('nama'),
+            'kode'        => $this->request->getPost('kode'),
+            'nama'        => $this->request->getPost('nama'),
             'kategori_id' => $this->request->getPost('kategori_id'),
             'supplier_id' => $this->request->getPost('supplier_id'),
-            'harga' => $this->request->getPost('harga'),
-            'stok' => $this->request->getPost('stok')
+            'harga'       => $this->request->getPost('harga'),
+            'stok'        => $this->request->getPost('stok')
         ]);
 
         return redirect()->to('/barang')
             ->with('success', 'Barang berhasil ditambahkan!');
     }
-
 
     public function edit($id)
     {
@@ -80,7 +81,8 @@ class Barang extends BaseController
         }
 
         $data = [
-            'barang' => $barang,
+            'title'    => 'Edit Barang',
+            'barang'   => $barang,
             'kategori' => $this->kategoriModel->findAll(),
             'supplier' => $this->supplierModel->findAll()
         ];
@@ -97,12 +99,12 @@ class Barang extends BaseController
         }
 
         $aturan = [
-            'kode' => 'required|max_length[20]',
-            'nama' => 'required|max_length[150]',
+            'kode'        => 'required|max_length[20]',
+            'nama'        => 'required|max_length[150]',
             'kategori_id' => 'required|integer',
             'supplier_id' => 'required|integer',
-            'harga' => 'required|integer',
-            'stok' => 'required|integer'
+            'harga'       => 'required|integer',
+            'stok'        => 'required|integer'
         ];
 
         if (!$this->validate($aturan)) {
@@ -112,12 +114,12 @@ class Barang extends BaseController
         }
 
         $this->barangModel->update($id, [
-            'kode' => $this->request->getPost('kode'),
-            'nama' => $this->request->getPost('nama'),
+            'kode'        => $this->request->getPost('kode'),
+            'nama'        => $this->request->getPost('nama'),
             'kategori_id' => $this->request->getPost('kategori_id'),
             'supplier_id' => $this->request->getPost('supplier_id'),
-            'harga' => $this->request->getPost('harga'),
-            'stok' => $this->request->getPost('stok')
+            'harga'       => $this->request->getPost('harga'),
+            'stok'        => $this->request->getPost('stok')
         ]);
 
         return redirect()->to('/barang')
@@ -133,10 +135,13 @@ class Barang extends BaseController
                 ->with('error', 'Barang tidak ditemukan.');
         }
 
-        $this->barangModel->delete($id);
-
-        return redirect()->to('/barang')
-            ->with('success', 'Barang berhasil dihapus!');
+        try {
+            $this->barangModel->delete($id);
+            return redirect()->to('/barang')
+                ->with('success', 'Barang berhasil dihapus!');
+        } catch (DatabaseException $e) {
+            return redirect()->to('/barang')
+                ->with('error', 'Barang tidak bisa dihapus karena sudah pernah digunakan dalam transaksi penjualan.');
+        }
     }
-
 }
