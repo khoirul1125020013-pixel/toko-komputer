@@ -3,8 +3,6 @@
 /** @var array $penjualan */
 /** @var array $barang_terjual */
 /** @var array $rekap_terlaris */
-/** @var array $supplier */
-/** @var array $pelanggan */
 /** @var int $total_jenis */
 /** @var int $total_stok */
 /** @var int $total_nilai_aset */
@@ -184,11 +182,6 @@
         <li class="nav-item" role="presentation">
             <button class="nav-link fw-semibold" id="penjualan-tab" data-bs-toggle="pill" data-bs-target="#tab-penjualan" type="button" role="tab">
                 <i class="bi bi-cart-check me-1"></i> Riwayat Penjualan (<?= $total_transaksi; ?>)
-            </button>
-        </li>
-        <li class="nav-item" role="presentation">
-            <button class="nav-link fw-semibold" id="mitra-tab" data-bs-toggle="pill" data-bs-target="#tab-mitra" type="button" role="tab">
-                <i class="bi bi-people me-1"></i> Supplier & Pelanggan
             </button>
         </li>
     </ul>
@@ -400,70 +393,6 @@
                             <?php endif; ?>
                         </tbody>
                     </table>
-                </div>
-            </div>
-        </div>
-
-        <!-- TAB 5: SUPPLIER & PELANGGAN -->
-        <div class="tab-pane fade" id="tab-mitra" role="tabpanel">
-            <div class="row g-3">
-                <div class="col-md-6">
-                    <div class="card table-card bg-white">
-                        <div class="card-header bg-white py-3">
-                            <h6 class="mb-0 fw-bold"><i class="bi bi-truck me-1 text-primary"></i> Daftar Supplier (<?= count($supplier); ?>)</h6>
-                        </div>
-                        <div class="table-responsive">
-                            <table class="table table-hover align-middle mb-0">
-                                <thead class="table-light">
-                                    <tr>
-                                        <th class="ps-3">Nama</th>
-                                        <th>Telepon</th>
-                                        <th>Alamat</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <?php if (empty($supplier)) : ?>
-                                        <tr><td colspan="3" class="text-center py-3 text-muted">Belum ada data supplier.</td></tr>
-                                    <?php else : foreach ($supplier as $s) : ?>
-                                        <tr>
-                                            <td class="ps-3 fw-semibold"><?= esc($s['nama'] ?? '-'); ?></td>
-                                            <td><?= esc($s['telepon'] ?? '-'); ?></td>
-                                            <td><?= esc($s['alamat'] ?? '-'); ?></td>
-                                        </tr>
-                                    <?php endforeach; endif; ?>
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-6">
-                    <div class="card table-card bg-white">
-                        <div class="card-header bg-white py-3">
-                            <h6 class="mb-0 fw-bold"><i class="bi bi-person-badge me-1 text-success"></i> Daftar Pelanggan (<?= count($pelanggan); ?>)</h6>
-                        </div>
-                        <div class="table-responsive">
-                            <table class="table table-hover align-middle mb-0">
-                                <thead class="table-light">
-                                    <tr>
-                                        <th class="ps-3">Nama</th>
-                                        <th>Telepon</th>
-                                        <th>Alamat</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <?php if (empty($pelanggan)) : ?>
-                                        <tr><td colspan="3" class="text-center py-3 text-muted">Belum ada data pelanggan.</td></tr>
-                                    <?php else : foreach ($pelanggan as $pl) : ?>
-                                        <tr>
-                                            <td class="ps-3 fw-semibold"><?= esc($pl['nama'] ?? '-'); ?></td>
-                                            <td><?= esc($pl['telepon'] ?? '-'); ?></td>
-                                            <td><?= esc($pl['alamat'] ?? '-'); ?></td>
-                                        </tr>
-                                    <?php endforeach; endif; ?>
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
                 </div>
             </div>
         </div>
