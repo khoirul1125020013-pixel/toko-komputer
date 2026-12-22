@@ -1,4 +1,3 @@
-```php
 <!DOCTYPE html>
 <html lang="id">
 
@@ -78,7 +77,7 @@
 
     <!-- Tombol Kembali ke Dashboard -->
     <br>
-    <a href="<?= site_url('dashboard') ?>" class="btn-kembali">
+    <a href="<?= site_url('/') ?>" class="btn-kembali">
         ← Kembali ke Dashboard
     </a>
 
@@ -151,4 +150,3 @@
 </body>
 
 </html>
-```
