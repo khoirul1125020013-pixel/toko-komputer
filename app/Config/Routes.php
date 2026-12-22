@@ -25,5 +25,11 @@ $routes->group('', ['filter' => AuthFilter::class], static function ($routes) {
     // Laporan
     $routes->get('laporan', 'Laporan::index');
 
-    // Transaksi (tambahkan route dari anggota D di sini)
+    // Transaksi (anggota D)
+    $routes->get('transaksi', 'Transaksi::index');
+    $routes->get('transaksi/create', 'Transaksi::create');
+    $routes->post('transaksi/store', 'Transaksi::store', ['filter' => 'csrf']);
+    $routes->get('transaksi/detail/(:num)', 'Transaksi::detail/$1');
+    $routes->get('transaksi/cetak/(:num)', 'Transaksi::cetak/$1');
+    $routes->get('transaksi/delete/(:num)', 'Transaksi::delete/$1');
 });
